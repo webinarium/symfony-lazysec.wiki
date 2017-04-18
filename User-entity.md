@@ -18,7 +18,7 @@ The sample minimum class may look like following:
 
 ```php
 use Doctrine\ORM\Mapping as ORM;
-use Pupitre\Model\UserTrait;
+use Pignus\Model\UserTrait;
 use Symfony\Component\Security\Core\User\AdvancedUserInterface;
 
 /**
