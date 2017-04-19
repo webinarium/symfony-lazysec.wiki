@@ -1,6 +1,6 @@
-### Security features
+### User entity
 
-* [User entity](User-entity)
+* [Entity trait](User-entity)
 * [User provider](User-provider)
 
 ### Security pages
