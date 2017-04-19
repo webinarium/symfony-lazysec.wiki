@@ -24,7 +24,7 @@ security:
             logout:     ~
 ```
 
-And it's still very flexible, for example you can use [Guard authenticators](Generic-authenticator) instead of `form_login`, or import the routes multiple times with different prefixes to be used in different firewalls. Finally, you can copy the `@PignusBundle/Resources/routing/login.yml` into your `routing.yml` instead of importing it, and alter the routes for your needs.
+And it's still very flexible, for example you can use [Guard authenticators](Abstract-authenticator) instead of `form_login`, or import the routes multiple times with different prefixes to be used in different firewalls. Finally, you can copy the `@PignusBundle/Resources/routing/login.yml` into your `routing.yml` instead of importing it, and alter the routes for your needs.
 
 The bundle's controller renders the `PignusBundle::login.html.twig` view, which you can either style or completely overload.
 
