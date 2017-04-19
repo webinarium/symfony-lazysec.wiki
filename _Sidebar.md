@@ -6,6 +6,7 @@
 ### Guard authenticators
 
 * [Abstract authenticator](Abstract-authenticator)
+* [OAuth2 authenticator](OAuth2-authenticator)
 
 ### Security pages
 
