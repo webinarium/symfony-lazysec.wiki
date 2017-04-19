@@ -1,8 +1,8 @@
-The bundle contains a basic implementation of user provider class, which loads users from your database. The corresponding class is abstract, so you have to do some work to use it.
+The bundle contains a basic implementation of a user provider class, which loads users from your database. The corresponding class is abstract, so you have to do some work to use it.
 
 ### User Repository
 
-The bundle doesn't know what is your `username` property, so first of all you have to create a custom repository for your `User` entity, which implements the `Pignus\Model\UserRepositoryInterface` interface. The interface defines just one function which finds a user by specified username. For example, if you use email as a user login, then such repository could look as following:
+The bundle doesn't know what is your `username` property, so first of all you have to create a custom repository for your `User` entity, which implements the `Pignus\Model\UserRepositoryInterface`. The interface defines just one function which finds a user by specified username. For example, if you use email as a user login, then such repository could look as following:
 
 ```php
 use Doctrine\ORM\EntityRepository;
@@ -35,7 +35,7 @@ services:
 
 ### User Provider
 
-Now you can create your users provider by extending the provided abstract class:
+Now you may create your users provider by extending the existing abstract class:
 
 ```php
 use AppBundle\Entity\User;
