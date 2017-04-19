@@ -1,4 +1,4 @@
-The bundle contains a basic implementation of a user provider class, which loads users from your database. The corresponding class is abstract, so you have to do some work to use it.
+The bundle contains a basic implementation of a user provider class, which loads users from your database. You only have to do make some preparation to use it as described further.
 
 ### User Repository
 
@@ -22,7 +22,7 @@ class UserRepository extends EntityRepository implements UserRepositoryInterface
 }
 ```
 
-Don't forget to register this repository as a service, so you may inject it into your users provider class later:
+Don't forget to register this repository as a service, so you may inject it into the users provider class later:
 
 ```yaml
 services:
@@ -35,31 +35,22 @@ services:
 
 ### User Provider
 
-Now you may create your users provider by extending the existing abstract class:
-
-```php
-use AppBundle\Entity\User;
-use Pignus\Provider\AbstractUserProvider;
-
-class GenericUserProvider extends AbstractUserProvider
-{
-    /**
-     * {@inheritdoc}
-     */
-    public function supportsClass($class)
-    {
-        return $class === User::class;
-    }
-}
-```
-
-As you can see, the only thing you have to implement there is the `supportsClass` function (since the bundle doesn't know your actual `User` entity class). Register the provider as a service and you are ready to use it in your security configuration:
+Now you have to declare your users provider class using existing abstract definition:
 
 ```yaml
 services:
     provider.generic:
-        class: AppBundle\Security\GenericUserProvider
-        public: false
+        parent: pignus.provider.abstract
         arguments:
             - '@repository.user'
+```
+
+All done - you are ready to use the provider in your security configuration:
+
+```yaml
+security:
+    ...
+    providers:
+        my_provider:
+            id: provider.generic
 ```
