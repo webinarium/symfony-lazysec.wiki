@@ -3,6 +3,10 @@
 * [User entity](User-entity)
 * [User provider](User-provider)
 
+### Guard authenticators
+
+* [Abstract authenticator](Abstract-authenticator)
+
 ### Security pages
 
 * [Login page](Login-page)
