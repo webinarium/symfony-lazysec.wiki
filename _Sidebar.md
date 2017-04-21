@@ -1,6 +1,7 @@
 ### User entity
 
 * [User entity](User-entity)
+* [Advanced user features](Advanced-user-features)
 * [User provider](User-provider)
 
 ### Guard authenticators
