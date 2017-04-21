@@ -9,16 +9,16 @@ Let's assume we need to authenticate users via Google. First of all, we need to 
 composer require league/oauth2-google
 ```
 
-Then, we need to prepare a redirect URL, where Google's OAuth2 server will redirect user after the authentication. The corresponding action will never be executed, so you may keep it as simple as possible:
+Then, we need to prepare a redirect URL, where Google's OAuth2 server will redirect user after the authentication. Normally the corresponding action should not be executed, so it's recommended to make a redirect there:
 
 ```php
 /**
  * @Route("/oauth", name="oauth2callback")
  * @Method("GET")
  */
-public function oauth2CallbackAction(): Response
+public function oauth2CallbackAction(): RedirectResponse
 {
-    return new Response();
+    return $this->redirectToRoute('homepage');
 }
 ```
 
