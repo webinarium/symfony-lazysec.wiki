@@ -1,4 +1,4 @@
-The bundle doesn't force you to use any prepared entity - you are free (and actually have) to create your own class for `User` entity. What the bundle does provide is a trait which contains the required implementation of the `AdvancedUserInterface` structure. There are only few steps you have to take on your own:
+The bundle doesn't force you to use any prepared entity – you are free (and actually have) to create your own class for `User` entity. What the bundle does provide is a trait which contains the required implementation of the `AdvancedUserInterface` structure. There are only few steps you have to take on your own:
 
 <dl>
 <dt>Primary key ID</dt>
@@ -8,7 +8,7 @@ The bundle doesn't force you to use any prepared entity - you are free (and actu
 <dd>Sometimes you may want to use an email as a username, so this property is not forced, too. You have to create appropriate property and implement the <tt>getUsername</tt> function.</dd>
 
 <dt>Password</dt>
-<dd>If your users will be authenticated through 3rd party server only (e.g. OAuth2 or LDAP) then you don't need to store their passwords, so it makes no sense to have a password field in the users datatable. This is why the trait doesn't contain the password field; if you still need it you have to create appropriate property and implement the <tt>getPassword</tt> function. If you don't need passwords, you may forget about the <tt>getPassword</tt> function - the trait contains default implementation which always returns <tt>NULL</tt>.</dd>
+<dd>If your users will be authenticated through 3rd party server only (e.g. OAuth2 or LDAP) then you don't need to store their passwords, so it makes no sense to have a password field in the users datatable. This is why the trait doesn't contain the password field; if you still need it you have to create appropriate property and implement the <tt>getPassword</tt> function. If you don't need passwords, you may forget about the <tt>getPassword</tt> function – the trait contains default implementation which always returns <tt>NULL</tt>.</dd>
 
 <dt>User roles</dt>
 <dd>The <tt>getRoles</tt> function and corresponding property is on you, again.</dd>

@@ -24,8 +24,8 @@ public function oauth2CallbackAction(): RedirectResponse
 
 Now create your own authenticator out of the abstract one. Please note that the base abstract class requires you to implement two functions:
 
-- `getProvider` - creates and returns OAuth2 provider,
-- `getUserFromResourceOwner` - returns user entity based on specified OAuth2 account.
+- `getProvider` – creates and returns OAuth2 provider,
+- `getUserFromResourceOwner` – returns user entity based on specified OAuth2 account.
 
 ```php
 use AppBundle\Entity\User;
@@ -107,7 +107,7 @@ services:
         class: AppBundle\Security\FacebookAuthenticator
 ```
 
-You might want to add two extra buttons to your login page - one for Google and another for Facebook. Let's prepare a required action first. We will pass to the action a simplified name of required OAuth2 server - `google` or `facebook` in our case:
+You might want to add two extra buttons to your login page – one for Google and another for Facebook. Let's prepare a required action first. We will pass to the action a simplified name of required OAuth2 server – `google` or `facebook` in our case:
 
 ```php
 /**
@@ -151,4 +151,4 @@ Finally, we are ready to add two extra buttons to the login page, something like
 <a href="{{ path('oauth2start', {id: 'facebook'}) }}">Sign in using Facebook</a>
 ```
 
-That's it - users can sign in using either available authenticator.
+That's it – users can sign in using either available authenticator.

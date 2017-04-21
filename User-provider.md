@@ -45,7 +45,7 @@ services:
             - '@repository.user'
 ```
 
-All done - you are ready to use the provider in your security configuration:
+All done – you are ready to use the provider in your security configuration:
 
 ```yaml
 security:

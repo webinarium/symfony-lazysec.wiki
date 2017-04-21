@@ -6,8 +6,8 @@ pignus_login:
 ```
 
 This will provide you with two extra routes:
-- `pignus.login` - a route to the login page
-- `pignus.logout` - a route to logout
+- `pignus.login` – a route to the login page
+- `pignus.logout` – a route to logout
 
 It lets you keep your security configuration as simple as this:
 

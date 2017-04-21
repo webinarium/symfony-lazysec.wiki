@@ -1,4 +1,4 @@
-One of the `AdvancedUserInterface` functions is `isAccountNonLocked` which lets you to lock accounts. By default the [`user entity trait`](User-entity) contains implementation which always returns `true` in this function. If you need the _**account lock**_ feature, you can append the `LockAccountTrait` to your user entity - this trait adds required database fields and modifies the `isAccountNonLocked` function implemetation:
+One of the `AdvancedUserInterface` functions is `isAccountNonLocked` which lets you to lock accounts. By default the [`user entity trait`](User-entity) contains implementation which always returns `true` in this function. If you need the _**account lock**_ feature, you can append the `LockAccountTrait` to your user entity – this trait adds required database fields and modifies the `isAccountNonLocked` function implemetation:
 
 ```php
 use Doctrine\ORM\Mapping as ORM;
@@ -36,7 +36,7 @@ The function unlocks an account.
 canAccountBeLocked(): bool
 ```
 
-If some of your accounts are from external sources (e.g. OAuth2 or LDAP), you may want to disable this feature for them. The function tells whether an account can be locked. By default this function returns `true` - feel free to overload it if needed.
+If some of your accounts are from external sources (e.g. OAuth2 or LDAP), you may want to disable this feature for them. The function tells whether an account can be locked. By default this function returns `true` – feel free to overload it if needed.
 
 The bundle contains an event listener which tracks failed and successful attempts to log in and automatically locks affected accounts when required. The behaviour of this listener can be configured via `config.yml`:
 
