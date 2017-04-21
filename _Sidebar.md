@@ -1,7 +1,10 @@
 ### User entity
 
 * [User entity](User-entity)
-* [Advanced user features](Advanced-user-features)
+* [Account status](Account-status)
+* [Account expiration](Account-expiration)
+* [Password expiration](Password-expiration)
+* [Account lock](Account-lock)
 * [User provider](User-provider)
 
 ### Guard authenticators
