@@ -48,7 +48,7 @@ class User implements AdvancedUserInterface
     /**
      * @ORM\Column(name="roles", type="json_array", nullable=true)
      */
-    private $roles;
+    protected $roles;
 
     /**
      * {@inheritdoc}
