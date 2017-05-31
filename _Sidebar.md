@@ -15,8 +15,4 @@
 ### Security pages
 
 * [Login page](Login-page)
-
-### Other features
-
-- [Unauthorized AJAX requests](Unauthorized-AJAX-requests-handler)
-- [Translations](Translations)
+* [Translations](Translations)
