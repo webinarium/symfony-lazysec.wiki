@@ -66,4 +66,14 @@ Vietnamese<br>
 </tr>
 </table>
 
+To enable these translations just append their location to your translator configuration:
+
+```yaml
+framework:
+    translator:
+        paths:
+            - '%kernel.project_dir%/translations'
+            - '%kernel.project_dir%/vendor/webinarium/symfony-lazysec/translations'
+```
+
 You can easily add more translations or replace any existing when required.
