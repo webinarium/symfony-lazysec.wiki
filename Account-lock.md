@@ -2,8 +2,8 @@ One of the `AdvancedUserInterface` functions is `isAccountNonLocked` which lets 
 
 ```php
 use Doctrine\ORM\Mapping as ORM;
-use Pignus\Model\LockAccountTrait;
-use Pignus\Model\UserTrait;
+use LazySec\Entity\LockAccountTrait;
+use LazySec\Entity\UserTrait;
 use Symfony\Component\Security\Core\User\AdvancedUserInterface;
 
 /**

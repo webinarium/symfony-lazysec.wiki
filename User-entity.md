@@ -1,8 +1,8 @@
-The bundle doesn't force you to use any prepared entity – you are free (and actually have) to create your own class for `User` entity. What the bundle does provide is a trait which contains the required implementation of the `AdvancedUserInterface` structure. There are only few steps you have to take on your own:
+The library doesn't force you to use any prepared entity – you are free (and actually have) to create your own class for `User` entity. What the library does provide is a trait which contains the required implementation of the `AdvancedUserInterface` structure. There are only few steps you have to take on your own:
 
 <dl>
 <dt>Primary key ID</dt>
-<dd>You may need an autoincrement, a GUID, or even a composite key, so the bundle leaves it completely up to you.</dd>
+<dd>You may need an autoincrement, a GUID, or even a composite key, so the library leaves it completely up to you.</dd>
 
 <dt>Username</dt>
 <dd>Sometimes you may want to use an email as a username, so this property is not forced, too. You have to create appropriate property and implement the <tt>getUsername</tt> function.</dd>
@@ -18,7 +18,7 @@ The sample minimum class may look like following:
 
 ```php
 use Doctrine\ORM\Mapping as ORM;
-use Pignus\Model\UserTrait;
+use LazySec\Entity\UserTrait;
 use Symfony\Component\Security\Core\User\AdvancedUserInterface;
 
 /**

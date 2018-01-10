@@ -2,8 +2,8 @@ One of the `AdvancedUserInterface` functions is `isCredentialsNonExpired` which 
 
 ```php
 use Doctrine\ORM\Mapping as ORM;
-use Pignus\Model\ExpirePasswordTrait;
-use Pignus\Model\UserTrait;
+use LazySec\Entity\ExpirePasswordTrait;
+use LazySec\Entity\UserTrait;
 use Symfony\Component\Security\Core\User\AdvancedUserInterface;
 
 /**

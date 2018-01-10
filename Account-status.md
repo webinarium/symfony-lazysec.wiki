@@ -2,8 +2,8 @@ One of the `AdvancedUserInterface` functions is `isEnabled` which lets you disab
 
 ```php
 use Doctrine\ORM\Mapping as ORM;
-use Pignus\Model\DisableAccountTrait;
-use Pignus\Model\UserTrait;
+use LazySec\Entity\DisableAccountTrait;
+use LazySec\Entity\UserTrait;
 use Symfony\Component\Security\Core\User\AdvancedUserInterface;
 
 /**

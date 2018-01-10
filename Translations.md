@@ -1,4 +1,4 @@
-All string resources in the bundle (error messages, form labels, etc) are translated into 47 languages:
+The library contains most used authentication error messages, translated into 47 languages:
 
 <table>
 <tr valign="top">

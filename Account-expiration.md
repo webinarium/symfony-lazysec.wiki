@@ -2,8 +2,8 @@ One of the `AdvancedUserInterface` functions is `isAccountNonExpired` which lets
 
 ```php
 use Doctrine\ORM\Mapping as ORM;
-use Pignus\Model\ExpireAccountTrait;
-use Pignus\Model\UserTrait;
+use LazySec\Entity\ExpireAccountTrait;
+use LazySec\Entity\UserTrait;
 use Symfony\Component\Security\Core\User\AdvancedUserInterface;
 
 /**

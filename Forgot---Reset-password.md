@@ -2,8 +2,8 @@ Reset a forgotten password is a popular feature. You can easily add required fun
 
 ```php
 use Doctrine\ORM\Mapping as ORM;
-use Pignus\Model\ResetPasswordTrait;
-use Pignus\Model\UserTrait;
+use LazySec\Entity\ResetPasswordTrait;
+use LazySec\Entity\UserTrait;
 use Symfony\Component\Security\Core\User\UserInterface;
 
 /**

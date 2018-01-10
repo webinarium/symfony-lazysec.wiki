@@ -1,19 +1,27 @@
-The bundle contains a basic implementation of a user provider class, which loads users from your database. You only have to do make some preparation to use it as described further.
+The library contains a basic implementation of a user provider class, which loads users from specified repository. You only have to do make some preparation to use it as described further.
 
 ### User Repository
 
-The bundle doesn't know what is your `username` property, so first of all you have to create a custom repository for your `User` entity, which implements the `Pignus\Model\UserRepositoryInterface`. The interface defines just one function which finds a user by specified username. For example, if you use email as a user login, then such repository could look as following:
+The library doesn't know what is your `username` property, so first of all you have to create a custom repository for your `User` entity, which implements the `LazySec\Repository\UserRepositoryInterface`. The interface defines just one function which finds a user by specified username. For example, if you use email as a user login, then such repository could look as following:
 
 ```php
-use Doctrine\ORM\EntityRepository;
-use Pignus\Model\UserRepositoryInterface;
+use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use LazySec\Repository\UserRepositoryInterface;
 
-class UserRepository extends EntityRepository implements UserRepositoryInterface
+class UserRepository extends ServiceEntityRepository implements UserRepositoryInterface
 {
     /**
      * {@inheritdoc}
      */
-    public function findOneByUsername(string $username)
+    public function __construct(RegistryInterface $registry)
+    {
+        parent::__construct($registry, User::class);
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function findOneByUsername(string $username): ?UserInterface
     {
         return $this->findOneBy([
             'email' => $username,
@@ -22,27 +30,30 @@ class UserRepository extends EntityRepository implements UserRepositoryInterface
 }
 ```
 
-Don't forget to register this repository as a service, so you may inject it into the users provider class later:
+Don't forget to register a service alias for this repository, so it may be autowired into the users provider class:
 
 ```yaml
 services:
-    repository.user:
-        class: Doctrine\ORM\EntityRepository
-        public: false
-        factory: [ '@doctrine.orm.default_entity_manager', 'getRepository' ]
-        arguments: [ AppBundle\Entity\User ]
+    _defaults:
+        autowire:      true
+        autoconfigure: true
+        public:        false
+
+    LazySec\Repository\UserRepositoryInterface: '@App\Repository\UserRepository'
 ```
 
 ### User Provider
 
-Now you have to declare your users provider class using existing abstract definition:
+Now you have to register user provider class:
 
 ```yaml
 services:
-    provider.generic:
-        parent: pignus.provider.abstract
-        arguments:
-            - '@repository.user'
+    _defaults:
+        autowire:      true
+        autoconfigure: true
+        public:        false
+
+    LazySec\Provider\GenericUserProvider: ~
 ```
 
 All done – you are ready to use the provider in your security configuration:
@@ -52,5 +63,5 @@ security:
     ...
     providers:
         my_provider:
-            id: provider.generic
+            id: LazySec\Provider\GenericUserProvider
 ```
