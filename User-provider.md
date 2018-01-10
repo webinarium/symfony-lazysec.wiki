@@ -1,10 +1,12 @@
-The library contains a basic implementation of a user provider class, which loads users from specified repository. You only have to do make some preparation to use it as described further.
+The library contains a basic implementation of a user provider class, which loads users from specified repository. You only have to make some preparation to use it as described further.
 
 ### User Repository
 
 The library doesn't know what is your `username` property, so first of all you have to create a custom repository for your `User` entity, which implements the `LazySec\Repository\UserRepositoryInterface`. The interface defines just one function which finds a user by specified username. For example, if you use email as a user login, then such repository could look as following:
 
 ```php
+namespace App\Repository;
+
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use LazySec\Repository\UserRepositoryInterface;
 
