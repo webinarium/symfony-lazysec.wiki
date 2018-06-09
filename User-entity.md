@@ -1,4 +1,8 @@
-The library doesn't force you to use any prepared entity – you are free (and actually have) to create your own class for `User` entity. What the library does provide is a trait which contains the required implementation of the `AdvancedUserInterface` structure. There are only few steps you have to take on your own:
+**NOTE.** This page is for Symfony 4.1 and above. If you're using Symfony 4.0 or below please check [this version](//github.com/webinarium/symfony-lazysec/wiki/User-entity/71d3155909d58147e0a7ed8d7cb3654b2292f907) of the page.
+
+***
+
+The library doesn't force you to use any prepared entity – you are free (and actually have) to create your own class for `User` entity. What the library does provide is a trait which contains the required implementation of the `UserInterface` structure. There are only few steps you have to take on your own:
 
 <dl>
 <dt>Primary key ID</dt>
@@ -19,12 +23,12 @@ The sample minimum class may look like following:
 ```php
 use Doctrine\ORM\Mapping as ORM;
 use LazySec\Entity\UserTrait;
-use Symfony\Component\Security\Core\User\AdvancedUserInterface;
+use Symfony\Component\Security\Core\User\UserInterface;
 
 /**
  * @ORM\Entity
  */
-class User implements AdvancedUserInterface
+class User implements UserInterface
 {
     use UserTrait;
 
