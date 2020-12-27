@@ -5,5 +5,4 @@
 * [Account lock](Account-lock)
 * [Forgot / Reset password](Forgot---Reset-password)
 * [User checker](User-checker)
-* [User provider](User-provider)
 * [Translations](Translations)
